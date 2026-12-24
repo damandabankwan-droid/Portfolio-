@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta name="description" content="Amoah Joseph — software developer and Information Technology student in Accra, Ghana.">
+  <title>Amoah Joseph — Software Developer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231f6f54%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2236%22 font-family=%22Arial%22 fill=%22white%22>AJ</text></svg>">
+  <style>
+    :root {
+      --ink: #19211d;
+      --muted: #68726d;
+      --paper: #f3f5ef;
+      --surface: #fafbf7;
+      --line: #d8ddd5;
+      --green: #1f6f54;
+      --lime: #ddec84;
+      --shadow: 0 16px 50px rgba(27, 45, 36, .08);
+    }
+
+    :root[data-theme="dark"] {
+      --ink: #edf2ea;
+      --muted: #adb8b0;
+      --paper: #121814;
+      --surface: #19221d;
+      --line: #303b35;
+      --green: #75d2ac;
+      --lime: #b9c95b;
+      --shadow: 0 16px 50px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: "DM Mono", monospace; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand {
+      margin-right: auto;
+      text-decoration: none;
+      font-family: "DM Mono", monospace;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .brand::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    nav a:not(.brand) {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav a:not(.brand):hover { color: var(--ink); }
+    #theme {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 50px;
+      padding-block: 80px 70px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1, h2, h3 { margin: 0; }
+    h1 {
+      max-width: 800px;
+      margin-top: 22px;
+      font-family: "Newsreader", serif;
+      font-size: clamp(60px, 9vw, 108px);
+      line-height: .88;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--green); font-style: italic; }
+    .intro {
+      max-width: 620px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .15s, background .15s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--ink); color: var(--paper); }
+    .button.secondary { border-color: var(--line); background: var(--surface); }
+
+    .status-card {
+      position: relative;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transform: rotate(2deg);
+    }
+    .status-card::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      bottom: -24px;
+      width: 70px;
+      height: 70px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transform: rotate(-12deg);
+    }
+    .status-card .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #55b88b;
+      box-shadow: 0 0 0 6px color-mix(in srgb, #55b88b 15%, transparent);
+    }
+    .status-card strong {
+      display: block;
+      margin-top: 45px;
+      font-family: "Newsreader", serif;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .status-card p { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+    section { border-top: 1px solid var(--line); padding-block: 68px; }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .section-heading h2 {
+      padding-top: 4px;
+      color: var(--green);
+      font-family: "DM Mono", monospace;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .project {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+      box-shadow: var(--shadow);
+    }
+    .project.featured { background: var(--ink); color: var(--paper); }
+    .project.featured .tag { color: var(--lime); }
+    .project.featured p { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+    .tag {
+      color: var(--green);
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .project h3 { margin-top: 38px; font-family: "Newsreader", serif; font-size: 31px; line-height: 1.05; }
+    .project p { margin: 12px 0 20px; color: var(--muted); }
+    .project .bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+    .project a { font-size: 13px; font-weight: 700; text-decoration: none; }
+    .project a:hover { text-decoration: underline; }
+    .project .arrow { font-size: 20px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      min-height: 36px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+    .timeline { border-top: 1px solid var(--line); }
+    .role {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: opacity .2s;
+    }
+    .role.dim { opacity: .28; }
+    .role time { color: var(--muted); font-family: "DM Mono", monospace; font-size: 12px; }
+    .role h3 { font-size: 17px; }
+    .role p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    .education-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 20px;
+    }
+    .education-row time { color: var(--muted); font-family: "DM Mono", monospace; font-size: 12px; }
+    .education-row h3 { font-size: 20px; }
+    .education-row p { margin: 5px 0 0; color: var(--muted); }
+
+    .devbox {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111713;
+      color: #dceadf;
+      font-family: "DM Mono", monospace;
+    }
+    .devbox-bar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-inline: 14px;
+      border-bottom: 1px solid #29332d;
+    }
+    .devbox-bar i { width: 7px; height: 7px; border-radius: 50%; background: #56635d; }
+    #terminal-output { min-height: 135px; max-height: 220px; overflow-y: auto; padding: 16px; white-space: pre-wrap; }
+    #terminal-form { display: flex; align-items: center; gap: 8px; border-top: 1px solid #29332d; padding: 10px 16px; color: #75d2ac; }
+    #terminal-input { flex: 1; min-width: 0; border: 0; background: transparent; color: #dceadf; outline: 0; }
+    .terminal-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .terminal-chips button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+      max-width: 520px;
+      margin-top: 18px;
+    }
+    .calculator input, .calculator select {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+    .calculator button {
+      height: 42px;
+      border: 0;
+      border-radius: 5px;
+      background: var(--green);
+      color: var(--paper);
+      padding-inline: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    #calculation-result { display: block; margin-top: 12px; font-family: "DM Mono", monospace; font-size: 18px; }
+
+    footer { border-top: 1px solid var(--line); padding-block: 30px; }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    footer p { margin: 0; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      nav .wrap { height: 64px; gap: 14px; }
+      nav a:not(.brand) { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 58px 50px; }
+      h1 { font-size: clamp(54px, 18vw, 86px); }
+      .intro { font-size: 17px; }
+      .status-card { max-width: 420px; transform: none; }
+      .section-heading { grid-template-columns: 1fr; gap: 18px; }
+      section { padding-block: 48px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project { min-height: 250px; }
+      .role, .education-row { grid-template-columns: 110px 1fr; }
+      footer .wrap { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .role, .education-row { grid-template-columns: 1fr; gap: 5px; }
+      .calculator { grid-template-columns: 1fr 56px 1fr; }
+      .calculator button { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .project, .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary navigation">
+    <div class="wrap">
+      <a class="brand" href="#top">Amoah Joseph</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <button id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
+    </div>
+  </nav>
+
+  <main id="top" class="wrap">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Based in Accra, Ghana</span>
+        <h1>Amoah<br><em>Joseph.</em></h1>
+        <p class="intro">Aspiring software developer and Information Technology student, building useful experiences with Flutter, Dart, Python and the web.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View my work</a>
+          <a class="button secondary" href="#experience">About me</a>
+        </div>
+      </div>
+      <aside class="status-card" aria-label="Current status">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <strong>Open to internships &amp; projects</strong>
+          <p>Flutter · Android · Python · Web</p>
+        </div>
+      </aside>
+    </header>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">01 / Projects</h2>
+        <div class="project-grid">
+          <article class="project featured">
+            <span class="tag">Web app · 200 questions</span>
+            <h3>Anatomy 200: Human Body Quiz</h3>
+            <p>A complete exam-practice experience with timed sections, flags, question navigation and answer explanations.</p>
+            <div class="bottom">
+              <a href="https://human-body-quiz.netlify.app/" target="_blank" rel="noopener">Open live project</a>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <span class="tag">Python · Internship</span>
+            <h3>Command-line calculator</h3>
+            <p>A menu-driven calculator built during my SyntaxHub internship, with validation, error handling and modular code.</p>
+            <form id="calculator" class="calculator" novalidate>
+              <input id="number-a" inputmode="decimal" aria-label="First number" value="12">
+              <select id="operation" aria-label="Operation">
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+              </select>
+              <input id="number-b" inputmode="decimal" aria-label="Second number" value="4">
+              <button type="submit">Calculate</button>
+            </form>
+            <output id="calculation-result" aria-live="polite">12 + 4 = 16</output>
+          </article>
+
+          <article class="project">
+            <span class="tag">Web · Education</span>
+            <h3>School grading system</h3>
+            <p>A practical web project focused on calculating, organizing and presenting academic results clearly.</p>
+            <div class="bottom"><span class="mono">Project work</span></div>
+          </article>
+
+          <article class="project">
+            <span class="tag">UX · Redesign</span>
+            <h3>iEnabler portal</h3>
+            <p>A user experience redesign exploring clearer navigation, stronger visual hierarchy and easier account actions.</p>
+            <div class="bottom"><span class="mono">Design concept</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <h2 id="experience-title">02 / Experience</h2>
+        <div>
+          <div class="chips" id="skill-filter" role="group" aria-label="Filter experience by skill">
+            <button class="chip" type="button" aria-pressed="true" data-skill="">All</button>
+            <button class="chip" type="button" aria-pressed="false" data-skill="Python">Python</button>
+            <button class="chip" type="button" aria-pressed="false" data-skill="Flutter">Flutter &amp; Dart</button>
+            <button class="chip" type="button" aria-pressed="false" data-skill="Android">Android</button>
+            <button class="chip" type="button" aria-pressed="false" data-skill="Web">Web</button>
+            <button class="chip" type="button" aria-pressed="false" data-skill="AI">AI</button>
+          </div>
+          <div class="timeline">
+            <article class="role" data-skills="Android Python Web">
+              <time>2026 — Now</time>
+              <div><h3>Android Developer</h3><p>Syntecxhub · Internship · Remote</p></div>
+            </article>
+            <article class="role" data-skills="">
+              <time>2026 — Now</time>
+              <div><h3>Customer Insights &amp; Data Analytics</h3><p>Excelerate · Internship</p></div>
+            </article>
+            <article class="role" data-skills="AI">
+              <time>2025 — Now</time>
+              <div><h3>Prompt Engineering Intern</h3><p>Excelerate</p></div>
+            </article>
+            <article class="role" data-skills="Flutter">
+              <time>Oct — Nov 2025</time>
+              <div><h3>Mobile App Developer (Flutter)</h3><p>Excelerate · With St. Louis University</p></div>
+            </article>
+            <article class="role" data-skills="Web">
+              <time>Apr 2026 —</time>
+              <div><h3>Web Development Intern</h3><p>Internboot · Six-month remote internship</p></div>
+            </article>
+            <article class="role" data-skills="">
+              <time>2023 — Now</time>
+              <div><h3>CEO &amp; Co-founder</h3><p>Labista Tech and Business Consultancy · Greater Accra</p></div>
+            </article>
+            <article class="role" data-skills="">
+              <time>Jun — Oct 2025</time>
+              <div><h3>Business Administration Manager</h3><p>Faith Leads University · Seasonal</p></div>
+            </article>
+            <article class="role" data-skills="">
+              <time>Past</time>
+              <div><h3>Social Media Volunteer</h3><p>Enginx</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <div class="section-heading">
+        <h2 id="education-title">03 / Education</h2>
+        <div class="education-row">
+          <time>2024 — 2027</time>
+          <div>
+            <h3>BSc Information Technology</h3>
+            <p>University of Ghana · Expected November 2027</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devbox" aria-labelledby="devbox-title">
+      <div class="section-heading">
+        <h2 id="devbox-title">04 / Dev box</h2>
+        <div>
+          <div class="devbox">
+            <div class="devbox-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div id="terminal-output" role="log" aria-live="polite">Type a command or try one below.</div>
+            <form id="terminal-form">
+              <label for="terminal-input">$</label>
+              <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">
+            </form>
+          </div>
+          <div class="terminal-chips" id="terminal-commands" aria-label="Example commands">
+            <button type="button">about</button>
+            <button type="button">skills</button>
+            <button type="button">projects</button>
+            <button type="button">education</button>
+            <button type="button">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> Amoah Joseph</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme");
+    const storedTheme = localStorage.getItem("portfolio-theme");
+    if (storedTheme) root.dataset.theme = storedTheme;
+
+    function updateThemeButton() {
+      const isDark = root.dataset.theme === "dark";
+      themeButton.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#121814" : "#f3f5ef";
+    }
+    updateThemeButton();
+
+    themeButton.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("portfolio-theme", root.dataset.theme);
+      updateThemeButton();
+    });
+
+    document.getElementById("skill-filter").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      document.querySelectorAll("#skill-filter .chip").forEach((chip) => {
+        chip.setAttribute("aria-pressed", String(chip === button));
+      });
+      const skill = button.dataset.skill;
+      document.querySelectorAll(".role").forEach((role) => {
+        const matches = !skill || role.dataset.skills.split(" ").includes(skill);
+        role.classList.toggle("dim", !matches);
+      });
+    });
+
+    document.getElementById("calculator").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const aText = document.getElementById("number-a").value.trim();
+      const bText = document.getElementById("number-b").value.trim();
+      const operation = document.getElementById("operation").value;
+      const a = Number(aText);
+      const b = Number(bText);
+      const output = document.getElementById("calculation-result");
+      if (!aText || !bText || !Number.isFinite(a) || !Number.isFinite(b)) {
+        output.textContent = "Enter two valid numbers";
+        return;
+      }
+      if (operation === "/" && b === 0) {
+        output.textContent = "Cannot divide by zero";
+        return;
+      }
+      const result = operation === "+" ? a + b :
+        operation === "-" ? a - b :
+        operation === "*" ? a * b : a / b;
+      const symbol = operation === "+" ? "+" : operation === "-" ? "−" : operation === "*" ? "×" : "÷";
+      output.textContent = `${aText} ${symbol} ${bText} = ${Number(result.toPrecision(12))}`;
+    });
+
+    const terminalOutput = document.getElementById("terminal-output");
+    const terminalInput = document.getElementById("terminal-input");
+    const terminalAnswers = {
+      help: "Commands: about, skills, projects, education, clear",
+      about: "Amoah Joseph — aspiring software developer in Accra, Ghana.",
+      skills: "Python · Dart · Flutter · Android · Web development · Prompt engineering",
+      projects: "Anatomy 200 quiz · School grading system · iEnabler portal UX · Python calculator",
+      education: "BSc Information Technology, University of Ghana (expected 2027)"
+    };
+
+    function runCommand(text) {
+      const command = text.trim().toLowerCase();
+      if (!command) return;
+      if (command === "clear") {
+        terminalOutput.textContent = "";
+        return;
+      }
+      const answer = terminalAnswers[command] || 'Command not found. Try "help".';
+      terminalOutput.textContent += `\n$ ${command}\n${answer}`;
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    document.getElementById("terminal-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      runCommand(terminalInput.value);
+      terminalInput.value = "";
+    });
+    document.getElementById("terminal-commands").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button) runCommand(button.textContent);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
