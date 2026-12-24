@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f5ef">
   <meta name="description" content="Amoah Joseph — software developer and Information Technology student in Accra, Ghana.">
+  <meta property="og:title" content="Amoah Joseph — Software Developer">
+  <meta property="og:description" content="Projects and experience of an Information Technology student in Accra, Ghana.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;display=swap">
   <title>Amoah Joseph — Software Developer</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231f6f54%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2236%22 font-family=%22Arial%22 fill=%22white%22>AJ</text></svg>">
   <style>
@@ -36,7 +42,7 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "Manrope", sans-serif;
+      font-family: "Manrope", system-ui, sans-serif;
       font-size: 16px;
       line-height: 1.65;
     }
@@ -166,18 +172,6 @@
       border-radius: 14px;
       background: var(--surface);
       box-shadow: var(--shadow);
-      transform: rotate(2deg);
-    }
-    .status-card::after {
-      content: "";
-      position: absolute;
-      right: 18px;
-      bottom: -24px;
-      width: 70px;
-      height: 70px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      transform: rotate(-12deg);
     }
     .status-card .dot {
       width: 10px;
@@ -353,12 +347,13 @@
 
     @media (max-width: 760px) {
       .wrap { width: min(100% - 32px, 1120px); }
-      nav .wrap { height: 64px; gap: 14px; }
-      nav a:not(.brand) { display: none; }
+      nav .wrap { height: auto; flex-wrap: wrap; column-gap: 14px; row-gap: 0; padding-block: 10px; }
+      nav .wrap::after { content: ""; order: 1; flex-basis: 100%; }
+      nav a:not(.brand) { order: 2; padding-block: 6px; }
       .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 58px 50px; }
       h1 { font-size: clamp(54px, 18vw, 86px); }
       .intro { font-size: 17px; }
-      .status-card { max-width: 420px; transform: none; }
+      .status-card { max-width: 420px; }
       .section-heading { grid-template-columns: 1fr; gap: 18px; }
       section { padding-block: 48px; }
       .project-grid { grid-template-columns: 1fr; }
@@ -400,7 +395,7 @@
         <p class="intro">Aspiring software developer and Information Technology student, building useful experiences with Flutter, Dart, Python and the web.</p>
         <div class="hero-actions">
           <a class="button primary" href="#projects">View my work</a>
-          <a class="button secondary" href="#experience">About me</a>
+          <a class="button secondary" href="#experience">View experience</a>
         </div>
       </div>
       <aside class="status-card" aria-label="Current status">
@@ -470,6 +465,16 @@
             <p>Tracks assignments and deadlines, highlights overdue work and saves tasks in the browser.</p>
             <div class="bottom">
               <a href="projects/planner/index.html">Open project</a>
+              <span class="arrow" aria-hidden="true">→</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <span class="tag">Web app · Finance</span>
+            <h3>Expense tracker</h3>
+            <p>Records income and spending in cedis, shows the balance and breaks down costs by category.</p>
+            <div class="bottom">
+              <a href="projects/budget/index.html">Open project</a>
               <span class="arrow" aria-hidden="true">→</span>
             </div>
           </article>
@@ -567,6 +572,7 @@
   <footer>
     <div class="wrap">
       <p>© <span id="year"></span> Amoah Joseph</p>
+      <a href="https://github.com/damandabankwan-droid" target="_blank" rel="noopener">GitHub</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
@@ -632,7 +638,7 @@
       help: "Commands: about, skills, projects, education, clear",
       about: "Amoah Joseph — aspiring software developer in Accra, Ghana.",
       skills: "Python · Dart · Flutter · Android · Web development · Prompt engineering",
-      projects: "Anatomy 200 quiz · School grading system · iEnabler portal UX · Python calculator · Study planner",
+      projects: "Anatomy 200 quiz · School grading system · iEnabler portal UX · Python calculator · Study planner · Expense tracker",
       education: "BSc Information Technology, University of Ghana (expected 2027)"
     };
 
