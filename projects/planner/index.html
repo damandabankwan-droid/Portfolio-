@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study planner — Amoah Joseph</title>
+  <link rel="stylesheet" href="../app.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+<main>
+  <a href="../../index.html#projects">← Back to portfolio</a>
+  <h1>Study planner</h1>
+  <p class="lead">Keep track of assignments and deadlines. Tasks are saved in this browser.</p>
+  <form class="card" id="form" novalidate>
+    <div class="row">
+      <label>Task<input id="title" autocomplete="off"></label>
+      <label>Course<input id="course" autocomplete="off"></label>
+      <label>Due date<input id="due" type="date"></label>
+      <button class="primary">Add task</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <div class="row" id="filters">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="open" aria-pressed="false">To do</button>
+    <button type="button" data-filter="done" aria-pressed="false">Done</button>
+    <span class="muted" id="summary"></span>
+  </div>
+  <div class="card table">
+    <table>
+      <thead><tr><th>Done</th><th>Task</th><th>Course</th><th>Due</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="muted" id="empty">Nothing here.</p>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
