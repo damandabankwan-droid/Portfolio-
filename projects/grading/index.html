@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School grading system — Amoah Joseph</title>
+  <link rel="stylesheet" href="../app.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+<main>
+  <a href="../../index.html#projects">← Back to portfolio</a>
+  <h1>School grading system</h1>
+  <p class="lead">Record class and exam scores, get letter grades, and see how the class is doing. Data stays in this browser.</p>
+  <form class="card" id="form" novalidate>
+    <h2>Add a student</h2>
+    <div class="row">
+      <label>Name<input id="name" autocomplete="off"></label>
+      <label>Class score (out of 30)<input id="class" type="number" min="0" max="30"></label>
+      <label>Exam score (out of 70)<input id="exam" type="number" min="0" max="70"></label>
+      <button class="primary">Add student</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <div class="stats">
+    <div class="stat">Students<strong id="count">0</strong></div>
+    <div class="stat">Class average<strong id="average">–</strong></div>
+    <div class="stat">Pass rate<strong id="pass">–</strong></div>
+  </div>
+  <div class="card table">
+    <table>
+      <thead><tr><th>Rank</th><th>Name</th><th>Class</th><th>Exam</th><th>Total</th><th>Grade</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="muted" id="empty">No students yet.</p>
+    <div class="row"><button id="export" type="button">Download CSV</button></div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

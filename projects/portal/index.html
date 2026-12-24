@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student portal redesign — Amoah Joseph</title>
+  <link rel="stylesheet" href="../app.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+<main>
+  <a href="../../index.html#projects">← Back to portfolio</a>
+  <h1>Student portal redesign</h1>
+  <p class="lead">A clickable concept for a clearer iEnabler-style portal. Every name and figure is sample data.</p>
+  <div class="row" id="tabs">
+    <button type="button" data-tab="overview" aria-pressed="true">Overview</button>
+    <button type="button" data-tab="courses" aria-pressed="false">Course registration</button>
+    <button type="button" data-tab="results" aria-pressed="false">Results</button>
+    <button type="button" data-tab="fees" aria-pressed="false">Fees</button>
+  </div>
+  <section id="overview">
+    <div class="stats">
+      <div class="stat">Registered credits<strong id="credits">0</strong></div>
+      <div class="stat">Semester GPA<strong>3.42</strong></div>
+      <div class="stat">Fees owing<strong id="owing"></strong></div>
+    </div>
+    <div class="card"><h2>Next step</h2><p id="next"></p></div>
+  </section>
+  <section id="courses" hidden>
+    <div class="card table"><table>
+      <thead><tr><th>Code</th><th>Course</th><th>Credits</th><th></th></tr></thead>
+      <tbody id="course-rows"></tbody>
+    </table><p class="muted">You can register up to 9 credits in this demo.</p><p class="error" id="limit" role="alert"></p></div>
+  </section>
+  <section id="results" hidden>
+    <div class="card table"><table>
+      <thead><tr><th>Course</th><th>Credits</th><th>Grade</th></tr></thead>
+      <tbody>
+        <tr><td>Programming Fundamentals</td><td>3</td><td>A</td></tr>
+        <tr><td>Database Systems</td><td>3</td><td>B+</td></tr>
+        <tr><td>Computer Networks</td><td>3</td><td>B</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="fees" hidden>
+    <form class="card" id="pay" novalidate>
+      <h2>Simulate a payment</h2>
+      <div class="row">
+        <label>Amount (GH₵)<input id="amount" type="number" min="1"></label>
+        <button class="primary">Record payment</button>
+      </div>
+      <p class="muted">No money moves. This only updates the sample balance.</p>
+      <p class="error" id="pay-error" role="alert"></p>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
