@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense tracker — Amoah Joseph</title>
+  <link rel="stylesheet" href="../app.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+<main>
+  <a href="../../index.html#projects">← Back to portfolio</a>
+  <h1>Expense tracker</h1>
+  <p class="lead">Record income and spending in cedis and see where the money goes. Data stays in this browser.</p>
+  <form class="card" id="form" novalidate>
+    <h2>Add an entry</h2>
+    <div class="row">
+      <label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+      <label>Description<input id="description" autocomplete="off"></label>
+      <label>Category<select id="category"><option>Food</option><option>Transport</option><option>School</option><option>Data &amp; airtime</option><option>Rent &amp; bills</option><option>Other</option></select></label>
+      <label>Amount (GH₵)<input id="amount" type="number" min="0.01" step="0.01"></label>
+      <button class="primary">Add entry</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <div class="stats">
+    <div class="stat">Income<strong id="income"></strong></div>
+    <div class="stat">Spent<strong id="spent"></strong></div>
+    <div class="stat">Balance<strong id="balance"></strong></div>
+  </div>
+  <div class="card"><h2>Spending by category</h2><div id="breakdown"></div></div>
+  <div class="card table">
+    <table>
+      <thead><tr><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="muted" id="empty">No entries yet.</p>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
