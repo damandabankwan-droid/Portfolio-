@@ -278,6 +278,20 @@
     .education-row h3 { font-size: 20px; }
     .education-row p { margin: 5px 0 0; color: var(--muted); }
 
+    .connect-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .connect-card h3 { font-family: "Newsreader", serif; font-size: 30px; line-height: 1.1; }
+    .connect-card p { margin: 8px 0 0; color: var(--muted); }
+    .connect-card .button { flex: 0 0 auto; border-color: var(--green); background: var(--green); color: var(--paper); }
+
     .devbox {
       margin-top: 24px;
       border: 1px solid var(--line);
@@ -359,6 +373,7 @@
       .project-grid { grid-template-columns: 1fr; }
       .project { min-height: 250px; }
       .role, .education-row { grid-template-columns: 110px 1fr; }
+      .connect-card { align-items: flex-start; flex-direction: column; }
       footer .wrap { align-items: flex-start; flex-direction: column; }
     }
 
@@ -383,6 +398,7 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
+      <a href="#connect">Connect</a>
       <button id="theme" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
     </div>
   </nav>
@@ -545,9 +561,22 @@
       </div>
     </section>
 
+    <section id="connect" aria-labelledby="connect-title">
+      <div class="section-heading">
+        <h2 id="connect-title">04 / Connect</h2>
+        <div class="connect-card">
+          <div>
+            <h3>Let’s talk on WhatsApp.</h3>
+            <p>Message me at <span class="mono">0596555707</span> about projects, opportunities, or collaborations.</p>
+          </div>
+          <a class="button" href="https://wa.me/233596555707" target="_blank" rel="noopener">Message on WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <section id="devbox" aria-labelledby="devbox-title">
       <div class="section-heading">
-        <h2 id="devbox-title">04 / Dev box</h2>
+        <h2 id="devbox-title">05 / Dev box</h2>
         <div>
           <div class="devbox">
             <div class="devbox-bar" aria-hidden="true"><i></i><i></i><i></i></div>
