@@ -768,9 +768,8 @@
       }
       afterImage.addEventListener('load', drawCover);
       new ResizeObserver(resizeCanvas).observe(container); resizeCanvas();
-      addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch') return;
-        const rect = container.getBoundingClientRect(), x = (event.clientX - rect.left) * dpr, y = (event.clientY - rect.top) * dpr;
+      function reveal(clientX, clientY) {
+        const rect = container.getBoundingClientRect(), x = (clientX - rect.left) * dpr, y = (clientY - rect.top) * dpr;
         if (x < -radius || y < -radius || x > canvas.width + radius || y > canvas.height + radius) { last = null; return; }
         const next = { x, y };
         if (last) {
@@ -778,7 +777,15 @@
           for (let i = 1; i <= n; i++) points.push({ x: last.x + dx * i / n, y: last.y + dy * i / n });
         } else points.push(next);
         last = next; drawing = true;
+      }
+      addEventListener('pointermove', event => {
+        if (event.pointerType !== 'touch') reveal(event.clientX, event.clientY);
       });
+      // Touch events keep firing while the page scrolls; touch pointer events are cancelled.
+      const touch = event => reveal(event.touches[0].clientX, event.touches[0].clientY);
+      addEventListener('touchstart', event => { last = null; touch(event); }, { passive: true });
+      addEventListener('touchmove', touch, { passive: true });
+      addEventListener('touchend', () => { last = null; }, { passive: true });
       function stamp(x, y) {
         const diameter = brush.width, center = diameter / 2;
         brushCtx.clearRect(0, 0, diameter, diameter); brushCtx.globalCompositeOperation = 'source-over';
