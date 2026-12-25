@@ -6,8 +6,11 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>Lumora — Independent Design &amp; Engineering Studio</title>
-  <meta name="description" content="Lumora is an independent studio crafting brands, products, and the systems that connect them — bold ideas, shipped with quiet precision.">
+  <title>Amoah Joseph — Software Developer</title>
+  <meta name="description" content="Amoah Joseph — software developer and Information Technology student in Accra, Ghana.">
+  <meta property="og:title" content="Amoah Joseph — Software Developer">
+  <meta property="og:description" content="Projects and experience of an Information Technology student in Accra, Ghana.">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,10 +65,6 @@
     .menu-inner svg{width:.875rem}
     .menu-word{display:none}
     .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 var(--card) var(--card);background:linear-gradient(135deg,var(--hero-from),var(--hero-to))}
-    .liquid{position:absolute;inset:0;z-index:0;overflow:hidden}
-    .liquid img,.liquid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .liquid img{filter:saturate(.88)}
-    .liquid canvas{pointer-events:none}
     .vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent,rgba(255,255,255,.35))}
     .watermark-hero{position:absolute;inset-inline:0;bottom:7rem;z-index:1;pointer-events:none;text-align:center;user-select:none;font-size:13rem;font-weight:700;line-height:1;color:rgba(255,255,255,.4);opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.215,.61,.355,1),transform .8s cubic-bezier(.215,.61,.355,1)}
     body.ready .watermark-hero{opacity:1;transform:none;transition-delay:300ms}
@@ -162,11 +161,12 @@
     .portfolio-head h2{width:fit-content;margin:1.25rem auto 2.5rem}
     .reveal-lines{overflow:hidden}
     .reveal-lines span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.215,.61,.355,1)}
-    .revealed .reveal-lines span{transform:none}
+    .revealed .reveal-lines span,.reveal-lines.revealed span{transform:none}
     .portfolio-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
     .project-card{min-height:22rem;position:relative;overflow:hidden;border-radius:var(--card);background:var(--ink);padding:1.5rem;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.05);opacity:0;transform:translateY(48px);transition:opacity .8s,transform .8s cubic-bezier(.22,1,.36,1)}
     .portfolio.revealed .project-card{opacity:1;transform:none}
-    .project-card:nth-child(2){transition-delay:90ms}.project-card:nth-child(3){transition-delay:180ms}.project-card:nth-child(4){transition-delay:270ms}
+    .project-card:nth-child(2){transition-delay:90ms}.project-card:nth-child(3){transition-delay:180ms}.project-card:nth-child(4){transition-delay:270ms}.project-card:nth-child(5){transition-delay:360ms}.project-card:nth-child(6){transition-delay:450ms}
+    .project-card>a{display:block;height:100%;min-height:inherit}
     .project-card article{height:100%;min-height:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
     @media (hover:hover) and (pointer:fine){.project-card:hover article{transform:translateY(-8px) scale(1.012)}}
     .project-meta{display:flex;justify-content:space-between;gap:1rem;color:rgba(255,255,255,.45);font-size:.75rem;letter-spacing:.025em;text-transform:uppercase}
@@ -273,15 +273,39 @@
     @media (min-width:641px){.shell{padding-inline:2rem}.hero-content{padding-inline:2rem}.status-center{display:block}.about .shell{padding-inline:2rem}.portfolio .shell,.services .shell,.stats .shell,.footer-shell{padding-inline:2rem}}
     @media (max-width:767px){.menu-word{display:none}.hero-content{padding-inline:1.25rem}.status-bar{padding-inline:1.25rem}.status-center{display:none}}
     @media (max-width:640px){.hero-title{font-size:2.25rem}.portfolio-head h2,.services h2,.footer-cta h2{font-size:2.25rem}.statement h2{font-size:1.5rem}.project-copy{inset-inline:1.5rem}.footer-columns{gap:2rem}.menu-bottom{padding-inline:1.25rem}}
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.liquid canvas{display:none}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .project-card article{min-height:19rem}
+    .project-watermark{color:rgba(255,255,255,.14);font-weight:700}
+    .stars,.partner-grid{min-width:0}.partner-grid{grid-template-columns:repeat(3,1fr)}
+    .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+    .chip{border:1px solid var(--line);border-radius:var(--pill);padding:.5rem 1rem;font-size:.875rem}
+    .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .role{display:grid;grid-template-columns:8rem 1fr;gap:1rem;border-top:1px solid var(--line);padding:1.25rem 0;transition:opacity .25s}
+    .role.dim{opacity:.25}
+    .role time{color:rgba(17,17,17,.5);font-size:.875rem}
+    .role h3{font-size:1.25rem;font-weight:500}.role p{color:rgba(17,17,17,.6);font-size:.875rem}
+    .education{margin-top:3rem}.education .eyebrow{margin-bottom:1rem}
+    .lab .shell{padding-bottom:5rem}
+    .lab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;margin-top:1.5rem}
+    .lab-card{min-width:0;background:var(--surface);border-radius:var(--card);padding:1.5rem}
+    .lab-card h3{font-size:1.25rem;font-weight:500;margin-bottom:1rem}
+    .calculator{display:grid;grid-template-columns:1fr 4rem 1fr;gap:.5rem}
+    .calculator input,.calculator select{min-width:0;width:100%;border:1px solid var(--line);border-radius:var(--control);background:#fff;padding:.6rem .75rem}
+    .calculator button{grid-column:1/-1;border-radius:var(--pill);background:var(--ink);color:#fff;padding:.75rem}
+    #calculation-result{display:block;margin-top:1rem;font-size:1.5rem;font-weight:500}
+    .devbox{background:var(--ink);color:#fff;border-radius:var(--control);font-family:ui-monospace,monospace;font-size:.8rem;margin-bottom:1rem}
+    #terminal-output{height:9rem;overflow-y:auto;white-space:pre-wrap;padding:1rem}
+    #terminal-form{display:flex;gap:.5rem;border-top:1px solid rgba(255,255,255,.15);padding:.75rem 1rem}
+    #terminal-input{flex:1;min-width:0;background:transparent;border:0;color:#fff}
+    @media (min-width:768px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .shell{padding-inline:2rem}.stats-grid{grid-template-columns:repeat(3,1fr)}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="loader" id="page-loader" aria-label="Loading Lumora">
+  <div class="loader" id="page-loader" aria-label="Loading">
     <div class="loader-content">
-      <div class="loader-brand"><svg class="icon" aria-hidden="true"><use href="#logo-mark"></use></svg><span>Lumora</span></div>
-      <p>Bold ideas, shipped with quiet precision.</p>
+      <div class="loader-brand"><svg class="icon" aria-hidden="true"><use href="#logo-mark"></use></svg><span>Amoah Joseph</span></div>
+      <p>Software developer in Accra, Ghana.</p>
     </div>
     <div class="progress" aria-label="Loading progress">
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -290,9 +314,9 @@
   </div>
   <header class="header">
     <div class="shell header-inner">
-      <button class="brand-button" data-scroll="home" aria-label="Lumora home"><span class="spring"><svg class="icon"><use href="#logo-mark"></use></svg></span><span>Lumora</span></button>
+      <button class="brand-button" data-scroll="home" aria-label="Amoah Joseph home"><span class="spring"><svg class="icon"><use href="#logo-mark"></use></svg></span><span>Amoah Joseph</span></button>
       <nav class="primary-nav" aria-label="Primary navigation">
-        <button class="nav-link" data-scroll="home" aria-current="page">Home</button><button class="nav-link" data-scroll="works">Work</button><button class="nav-link" data-scroll="services">Services<span class="caret">▾</span></button><button class="nav-link" data-scroll="about">Studio</button><button class="nav-link" data-scroll="careers">Careers</button><button class="nav-link" data-contact>Contact</button>
+        <button class="nav-link" data-scroll="home" aria-current="page">Home</button><button class="nav-link" data-scroll="projects">Work</button><button class="nav-link" data-scroll="experience">Experience</button><button class="nav-link" data-scroll="education">Education</button><button class="nav-link" data-scroll="about">About</button><button class="nav-link" data-contact>Contact</button>
       </nav>
       <div class="header-right">
         <div class="clock-chip"><span class="muted">Local time</span><span class="clock-time" data-clock-time>9:41am</span><span class="clock-dot">•</span><span class="clock-date" data-clock-date>12 March, 2025</span></div>
@@ -301,93 +325,112 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" id="home" aria-label="Lumora design and engineering studio">
-      <div class="liquid" id="liquid-reveal" aria-hidden="true">
-        <img id="hero-base" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="" fetchpriority="high" onerror="this.style.display='none'">
-        <canvas id="hero-canvas"></canvas>
-      </div>
-      <div class="vignette"></div><div class="watermark-hero">LUMORA</div>
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="vignette"></div><div class="watermark-hero">AMOAH</div>
       <div class="shell hero-content">
         <div class="hero-left">
-          <div class="eyebrow hero-eyebrow">Independent Studio</div>
-          <h1 class="hero-title"><span><i>Bold ideas,</i></span><span><i>shipped with</i></span><span><i>quiet precision</i></span></h1>
-          <div class="rating hero-detail"><span class="stars" aria-label="5 out of 5 stars"><svg class="icon"><use href="#star-icon"></use></svg><svg class="icon"><use href="#star-icon"></use></svg><svg class="icon"><use href="#star-icon"></use></svg><svg class="icon"><use href="#star-icon"></use></svg><svg class="icon"><use href="#star-icon"></use></svg></span><span>200+ brands shipped</span></div>
-          <div class="hero-actions hero-detail"><button class="pill-button" data-contact><span class="pill-inner dark has-arrow">Let's Talk<span class="pill-arrow"><svg class="icon"><use href="#arrow-right"></use></svg></span></span></button><button class="pill-button" data-scroll="works"><span class="pill-inner outline padded">View Work</span></button></div>
+          <div class="eyebrow hero-eyebrow">Based in Accra, Ghana</div>
+          <h1 class="hero-title"><span><i>Amoah Joseph.</i></span><span><i>Software</i></span><span><i>developer</i></span></h1>
+          <div class="rating hero-detail"><span>Open to internships &amp; projects</span></div>
+          <div class="hero-actions hero-detail"><button class="pill-button" data-contact><span class="pill-inner dark has-arrow">Contact me<span class="pill-arrow"><svg class="icon"><use href="#arrow-right"></use></svg></span></span></button><button class="pill-button" data-scroll="projects"><span class="pill-inner outline padded">View Work</span></button></div>
         </div>
         <div class="hero-right">
           <div class="hero-card">
-            <div class="card-main" id="card-next" role="button" tabindex="0" aria-label="Next studio highlight">
+            <div class="card-main" id="card-next" role="button" tabindex="0" aria-label="Next highlight">
               <div class="card-mark"><svg class="icon"><use href="#logo-mark"></use></svg></div>
               <div class="card-panel">
-                <div class="card-slot"><div class="card-caption" id="card-caption">Conversion design</div><div class="card-title" id="card-title">Crafted to convert.</div></div>
+                <div class="card-slot"><div class="card-caption" id="card-caption">Mobile</div><div class="card-title" id="card-title">I build Flutter apps.</div></div>
                 <div class="card-controls"><div class="card-dots" id="card-dots"><i class="active"></i><i></i><i></i></div><div class="card-arrows"><button class="round-button prev" id="card-prev" aria-label="Previous highlight"><svg class="icon"><use href="#arrow-right"></use></svg></button><button class="round-button" id="card-next-button" aria-label="Next highlight"><svg class="icon"><use href="#arrow-right"></use></svg></button></div></div>
               </div>
             </div>
           </div>
-          <div class="partners"><div class="partners-label">Trusted by</div><ul class="partner-grid"><li><svg class="icon"><use href="#circle-dot"></use></svg>Kaido</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Northpeak</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Vellum</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Orbit</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Brightline</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Cobalt</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Mesa</li></ul></div>
+          <div class="partners"><div class="partners-label">Skills</div><ul class="partner-grid"><li><svg class="icon"><use href="#circle-dot"></use></svg>Flutter</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Dart</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Android</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Python</li><li><svg class="icon"><use href="#circle-dot"></use></svg>HTML</li><li><svg class="icon"><use href="#circle-dot"></use></svg>CSS</li><li><svg class="icon"><use href="#circle-dot"></use></svg>JavaScript</li><li><svg class="icon"><use href="#circle-dot"></use></svg>Prompting</li><li><svg class="icon"><use href="#circle-dot"></use></svg>UX design</li></ul></div>
         </div>
       </div>
-      <div class="shell status-bar"><span>Working since 2014</span><span class="status-center">Remote-first, worldwide</span><span class="status-scroll">Scroll to explore <span aria-hidden="true">↓</span></span></div>
+      <div class="shell status-bar"><span>IT student</span><span class="status-center">University of Ghana · 2027</span><span class="status-scroll">Scroll to explore <span aria-hidden="true">↓</span></span></div>
     </section>
     <section class="about" id="about">
       <div class="shell">
-        <div class="globe-block"><svg class="icon globe-bg" aria-hidden="true"><use href="#globe-icon"></use></svg><div class="eyebrow">The Studio</div><div class="globe-note"><svg class="icon"><use href="#globe-icon"></use></svg><span>A distributed team building across every time zone.</span></div></div>
+        <div class="globe-block"><svg class="icon globe-bg" aria-hidden="true"><use href="#globe-icon"></use></svg><div class="eyebrow">About me</div><div class="globe-note"><svg class="icon"><use href="#globe-icon"></use></svg><span>Based in Accra, Ghana.</span></div></div>
         <div class="statement">
-          <h2 class="word-reveal">We partner with ambitious teams to ship <span class="soft">digital products, brand systems, and the strategy that holds them together.</span></h2>
-          <div class="about-bottom"><div><div class="social-label">Find us online</div><div class="socials"><a class="social-chip" href="#social-x" aria-label="X / Twitter"><svg class="icon"><use href="#x-icon"></use></svg></a><a class="social-chip" href="#behance" aria-label="Behance"><svg class="icon"><use href="#circle-dot"></use></svg></a><a class="social-chip" href="#dribbble" aria-label="Dribbble"><svg class="icon"><use href="#circle-dot"></use></svg></a></div></div><a class="pill-button" href="#about"><span class="pill-inner outline has-arrow">About Us<span class="pill-arrow"><svg class="icon"><use href="#arrow-right"></use></svg></span></span></a></div>
+          <h2 class="word-reveal">Aspiring software developer and Information Technology student, <span class="soft">building useful experiences with Flutter, Dart, Python and the web.</span></h2>
+          <div class="about-bottom"><div><div class="social-label">Find me online</div><div class="socials"><a class="social-chip" href="https://www.linkedin.com/in/amoah-joseph-311360264/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><b>in</b></a><a class="social-chip" href="https://github.com/damandabankwan-droid" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><b>GH</b></a><a class="social-chip" href="https://wa.me/233596555707" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><b>WA</b></a></div></div><button class="pill-button" data-scroll="experience"><span class="pill-inner outline has-arrow">My experience<span class="pill-arrow"><svg class="icon"><use href="#arrow-right"></use></svg></span></span></button></div>
         </div>
       </div>
     </section>
-    <section class="create-band" aria-label="We build better">
-      <ul class="shell"><li><div class="build-tile light">We</div></li><li><div class="build-tile accent">Build</div></li><li><div class="build-tile dark"><svg class="icon"><use href="#arrow-right"></use></svg></div></li><li><div class="build-tile ghost">Better</div></li></ul>
+    <section class="create-band" aria-label="I build apps">
+      <ul class="shell"><li><div class="build-tile light">I</div></li><li><div class="build-tile accent">Build</div></li><li><div class="build-tile dark"><svg class="icon"><use href="#arrow-right"></use></svg></div></li><li><div class="build-tile ghost">Apps</div></li></ul>
     </section>
-    <section class="portfolio" id="works">
+    <section class="portfolio" id="projects">
       <div class="shell">
         <div class="portfolio-head"><div class="eyebrow eyebrow-pill">Portfolio</div><h2 class="reveal-lines"><span>Selected Work</span></h2></div>
         <ul class="portfolio-grid">
-          <li class="project-card"><article><div class="project-meta"><span>Branding — 2025</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark"><svg class="icon"><use href="#logo-mark"></use></svg><small>®</small></div><div class="project-copy"><h3>Aster Labs</h3><p>A complete identity and go-to-market system for a fast-moving research startup.</p><div class="tags"><span class="tag-chip">Branding</span><span class="tag-chip">Strategy</span><span class="tag-chip">Design</span></div></div></article></li>
-          <li class="project-card"><article><div class="project-meta"><span>Product — 2024</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark"><svg class="icon"><use href="#logo-mark"></use></svg><small>®</small></div><div class="project-copy"><h3>Nova Finance</h3><p>A finance platform reimagined — clear data, calm interfaces, and effortless flows.</p><div class="tags"><span class="tag-chip">Product Design</span><span class="tag-chip">Web App</span><span class="tag-chip">QA</span></div></div></article></li>
-          <li class="project-card"><article><div class="project-meta"><span>Identity — 2023</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark"><svg class="icon"><use href="#logo-mark"></use></svg><small>®</small></div><div class="project-copy"><h3>Helio Studio</h3><p>A bold visual identity and art direction system built to scale across every surface.</p><div class="tags"><span class="tag-chip">Brand Identity</span><span class="tag-chip">Art Direction</span></div></div></article></li>
-          <li class="project-card"><article><div class="project-meta"><span>Mobile — 2023</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark"><svg class="icon"><use href="#logo-mark"></use></svg><small>®</small></div><div class="project-copy"><h3>Pulse Health</h3><p>A wellness app grounded in research, shipped end to end from concept to release.</p><div class="tags"><span class="tag-chip">Mobile App</span><span class="tag-chip">UX Research</span><span class="tag-chip">Development</span></div></div></article></li>
+          <li class="project-card"><a href="https://human-body-quiz.netlify.app/" target="_blank" rel="noopener noreferrer"><article><div class="project-meta"><span>Web app · 200 questions</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark" aria-hidden="true">01</div><div class="project-copy"><h3>Anatomy 200: Human Body Quiz</h3><p>Exam practice with timed sections, flags, question navigation and answer explanations.</p><div class="tags"><span class="tag-chip">Web</span><span class="tag-chip">Education</span></div></div></article></a></li>
+          <li class="project-card"><a href="projects/grading/index.html"><article><div class="project-meta"><span>Web · Education</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark" aria-hidden="true">02</div><div class="project-copy"><h3>School grading system</h3><p>Records scores, assigns letter grades, ranks students and exports the results.</p><div class="tags"><span class="tag-chip">Web</span><span class="tag-chip">Grading</span></div></div></article></a></li>
+          <li class="project-card"><a href="projects/portal/index.html"><article><div class="project-meta"><span>UX · Concept prototype</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark" aria-hidden="true">03</div><div class="project-copy"><h3>iEnabler portal</h3><p>A clickable portal redesign with course registration, results and fees, using sample data.</p><div class="tags"><span class="tag-chip">UX design</span><span class="tag-chip">Prototype</span></div></div></article></a></li>
+          <li class="project-card"><a href="projects/planner/index.html"><article><div class="project-meta"><span>Web app · Productivity</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark" aria-hidden="true">04</div><div class="project-copy"><h3>Study planner</h3><p>Tracks assignments and deadlines, highlights overdue work and saves tasks in the browser.</p><div class="tags"><span class="tag-chip">Web</span><span class="tag-chip">Productivity</span></div></div></article></a></li>
+          <li class="project-card"><a href="projects/budget/index.html"><article><div class="project-meta"><span>Web app · Finance</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark" aria-hidden="true">05</div><div class="project-copy"><h3>Expense tracker</h3><p>Records income and spending in cedis, shows the balance and breaks down costs by category.</p><div class="tags"><span class="tag-chip">Web</span><span class="tag-chip">Finance</span></div></div></article></a></li>
+          <li class="project-card"><a href="#lab"><article><div class="project-meta"><span>Python · Internship</span><span class="project-badge"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></div><div class="project-watermark" aria-hidden="true">06</div><div class="project-copy"><h3>Command-line calculator</h3><p>A menu-driven calculator from my SyntaxHub internship, with validation and error handling.</p><div class="tags"><span class="tag-chip">Python</span><span class="tag-chip">Try it below</span></div></div></article></a></li>
         </ul>
       </div>
     </section>
-    <section class="services" id="services">
-      <div class="shell"><div class="eyebrow">Services</div><h2 class="reveal-lines"><span>What we do best</span></h2>
-        <ul><li class="service-row"><a class="service-link" href="#development"><span class="service-index">01</span><h3>Software Development</h3><p>Scalable web &amp; mobile products built to last.</p><span class="service-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></a></li><li class="service-row"><a class="service-link" href="#design"><span class="service-index">02</span><h3>Product Design</h3><p>Interfaces that feel effortless and look sharp.</p><span class="service-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></a></li><li class="service-row"><a class="service-link" href="#qa"><span class="service-index">03</span><h3>Quality Assurance</h3><p>Rigorous testing for flawless, confident releases.</p><span class="service-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></a></li><li class="service-row"><a class="service-link" href="#consulting"><span class="service-index">04</span><h3>Consulting</h3><p>Strategy and direction for ambitious teams.</p><span class="service-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></a></li></ul>
+    <section class="services" id="experience">
+      <div class="shell"><div class="eyebrow">Experience</div><h2 class="reveal-lines"><span>Where I have worked</span></h2>
+        <div class="chips" id="skill-filter" role="group" aria-label="Filter experience by skill"><button class="chip" type="button" aria-pressed="true" data-skill="">All</button><button class="chip" type="button" aria-pressed="false" data-skill="Python">Python</button><button class="chip" type="button" aria-pressed="false" data-skill="Flutter">Flutter &amp; Dart</button><button class="chip" type="button" aria-pressed="false" data-skill="Android">Android</button><button class="chip" type="button" aria-pressed="false" data-skill="Web">Web</button><button class="chip" type="button" aria-pressed="false" data-skill="AI">AI</button></div>
+        <ul><li class="role" data-skills="Android Python Web"><time>2026 — Now</time><div><h3>Android Developer</h3><p>Syntecxhub · Internship · Remote</p></div></li><li class="role" data-skills=""><time>2026 — Now</time><div><h3>Customer Insights &amp; Data Analytics</h3><p>Excelerate · Internship</p></div></li><li class="role" data-skills="AI"><time>2025 — Now</time><div><h3>Prompt Engineering Intern</h3><p>Excelerate</p></div></li><li class="role" data-skills="Flutter"><time>Oct — Nov 2025</time><div><h3>Mobile App Developer (Flutter)</h3><p>Excelerate · With St. Louis University</p></div></li><li class="role" data-skills="Web"><time>Apr 2026 —</time><div><h3>Web Development Intern</h3><p>Internboot · Six-month remote internship</p></div></li><li class="role" data-skills=""><time>2023 — Now</time><div><h3>CEO &amp; Co-founder</h3><p>Labista Tech and Business Consultancy · Greater Accra</p></div></li><li class="role" data-skills=""><time>Jun — Oct 2025</time><div><h3>Business Administration Manager</h3><p>Faith Leads University · Seasonal</p></div></li><li class="role" data-skills=""><time>Past</time><div><h3>Social Media Volunteer</h3><p>Enginx</p></div></li></ul>
+        <div class="education" id="education"><div class="eyebrow">Education</div><div class="role"><time>2024 — 2027</time><div><h3>BSc Information Technology</h3><p>University of Ghana · Expected November 2027</p></div></div></div>
+      </div>
+    </section>
+    <section class="lab" id="lab">
+      <div class="shell"><div class="eyebrow">Try it</div>
+        <div class="lab-grid">
+          <div class="lab-card"><h3>Calculator</h3>
+            <form id="calculator" class="calculator" novalidate>
+              <input id="number-a" inputmode="decimal" aria-label="First number" value="12">
+              <select id="operation" aria-label="Operation"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+              <input id="number-b" inputmode="decimal" aria-label="Second number" value="4">
+              <button type="submit">Calculate</button>
+            </form>
+            <output id="calculation-result" aria-live="polite">12 + 4 = 16</output>
+          </div>
+          <div class="lab-card"><h3>Dev box</h3>
+            <div class="devbox">
+              <div id="terminal-output" data-lenis-prevent role="log" aria-live="polite">Type a command or try one below.</div>
+              <form id="terminal-form"><label for="terminal-input">$</label><input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" data-lenis-prevent></form>
+            </div>
+            <div class="chips" id="terminal-commands" aria-label="Example commands"><button class="chip" type="button">about</button><button class="chip" type="button">skills</button><button class="chip" type="button">projects</button><button class="chip" type="button">education</button><button class="chip" type="button">clear</button></div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="stats">
-      <div class="shell"><div class="stats-panel" id="stats-panel"><div class="eyebrow light">By the numbers</div><h2 class="reveal-lines"><span>Proof in the work, not the words.</span></h2><ul class="stats-grid"><li class="stat" data-value="150" data-suffix="+"><div class="stat-number"><span>0</span>+</div><p>Projects delivered</p></li><li class="stat" data-value="98" data-suffix="%"><div class="stat-number"><span>0</span>%</div><p>Client retention</p></li><li class="stat" data-value="12" data-suffix=""><div class="stat-number"><span>0</span></div><p>Years of craft</p></li><li class="stat" data-value="40" data-suffix="+"><div class="stat-number"><span>0</span>+</div><p>Team members</p></li></ul></div></div>
+      <div class="shell"><div class="stats-panel" id="stats-panel"><div class="eyebrow light">By the numbers</div><h2 class="reveal-lines"><span>My portfolio at a glance.</span></h2><ul class="stats-grid"><li class="stat" data-value="6" data-suffix=""><div class="stat-number"><span>0</span></div><p>Projects</p></li><li class="stat" data-value="200" data-suffix=""><div class="stat-number"><span>0</span></div><p>Quiz questions in Anatomy 200</p></li><li class="stat" data-value="8" data-suffix=""><div class="stat-number"><span>0</span></div><p>Roles held</p></li></ul></div></div>
     </section>
   </main>
-  <footer class="footer" id="careers">
-    <div class="footer-watermark">LUMORA</div>
+  <footer class="footer" id="contact">
+    <div class="footer-watermark">AMOAH</div>
     <div class="shell footer-shell">
-      <div class="footer-cta"><h2 class="reveal-lines"><span>Have a project in mind?<br>Let's get to work.</span></h2><button class="pill-button" data-contact><span class="pill-inner light has-arrow">Start a project<span class="pill-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></span></button></div>
+      <div class="footer-cta"><h2 class="reveal-lines"><span>Have a project or internship?<br>Let's get to work.</span></h2><button class="pill-button" data-contact><span class="pill-inner light has-arrow">Send a message<span class="pill-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></span></button></div>
       <div class="footer-columns">
-        <div class="footer-brand"><div class="brand-lockup"><svg class="icon"><use href="#logo-mark"></use></svg><span>Lumora</span></div><p>An independent studio crafting brands, products, and the systems that connect them.</p></div>
-        <div class="footer-col"><h3>Company</h3><ul><li><a class="footer-link" href="#about">About</a></li><li><a class="footer-link" href="#careers">Careers</a></li><li><a class="footer-link" href="#partners">Partners</a></li><li><a class="footer-link" href="#contact" data-contact>Contact</a></li></ul></div>
-        <div class="footer-col"><h3>Services</h3><ul><li><a class="footer-link" href="#development">Development</a></li><li><a class="footer-link" href="#design">Design</a></li><li><a class="footer-link" href="#qa">Quality Assurance</a></li><li><a class="footer-link" href="#consulting">Consulting</a></li></ul></div>
-        <div class="footer-col"><h3>Social</h3><ul><li><a class="footer-link" href="#social-x">X / Twitter</a></li><li><a class="footer-link" href="#behance">Behance</a></li><li><a class="footer-link" href="#dribbble">Dribbble</a></li><li><a class="footer-link" href="#linkedin">LinkedIn</a></li></ul></div>
+        <div class="footer-brand"><div class="brand-lockup"><svg class="icon"><use href="#logo-mark"></use></svg><span>Amoah Joseph</span></div><p>Software developer and IT student in Accra, Ghana.</p></div>
+        <div class="footer-col"><h3>Explore</h3><ul><li><a class="footer-link" href="#projects" >Work</a></li><li><a class="footer-link" href="#experience" >Experience</a></li><li><a class="footer-link" href="#education" >Education</a></li><li><a class="footer-link" href="#about" >About</a></li></ul></div><div class="footer-col"><h3>Contact</h3><ul><li><a class="footer-link" href="#contact" data-contact>Message form</a></li><li><a class="footer-link" href="https://wa.me/233596555707" target="_blank" rel="noopener noreferrer">WhatsApp 0596555707</a></li></ul></div><div class="footer-col"><h3>Social</h3><ul><li><a class="footer-link" href="https://www.linkedin.com/in/amoah-joseph-311360264/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a class="footer-link" href="https://github.com/damandabankwan-droid" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
       </div>
-      <div class="legal"><span>© 2025 Lumora Studio. All rights reserved.</span><div class="legal-links"><a class="footer-link legal-link" href="#privacy">Privacy</a><a class="footer-link legal-link" href="#terms">Terms</a></div></div>
+      <div class="legal"><span>© <span id="year">2026</span> Amoah Joseph</span><a class="footer-link legal-link" href="#home">Back to top ↑</a></div>
     </div>
   </footer>
   <div class="overlay nav-overlay" id="nav-menu" aria-hidden="true">
-    <div class="shell menu-top"><div class="brand-lockup"><svg class="icon"><use href="#logo-mark"></use></svg><span>Lumora</span></div><button class="close-menu" id="menu-close"><svg class="icon"><use href="#x-icon"></use></svg>Close</button></div>
-    <nav class="shell menu-nav" aria-label="Menu"><ul><li><button class="menu-item" data-menu-scroll="home"><span class="menu-index">01</span><span class="menu-label">Home</span></button></li><li><button class="menu-item" data-menu-scroll="works"><span class="menu-index">02</span><span class="menu-label">Work</span></button></li><li><button class="menu-item" data-menu-scroll="services"><span class="menu-index">03</span><span class="menu-label">Services</span></button></li><li><button class="menu-item" data-menu-scroll="about"><span class="menu-index">04</span><span class="menu-label">Studio</span></button></li><li><button class="menu-item" data-menu-scroll="careers"><span class="menu-index">05</span><span class="menu-label">Careers</span></button></li><li><button class="menu-item" data-menu-contact><span class="menu-index">06</span><span class="menu-label">Contact</span></button></li></ul></nav>
-    <div class="shell menu-bottom"><span>Local time — <span data-clock-time></span></span><button class="menu-project" data-menu-contact>Start a project →</button></div>
+    <div class="shell menu-top"><div class="brand-lockup"><svg class="icon"><use href="#logo-mark"></use></svg><span>Amoah Joseph</span></div><button class="close-menu" id="menu-close"><svg class="icon"><use href="#x-icon"></use></svg>Close</button></div>
+    <nav class="shell menu-nav" aria-label="Menu"><ul><li><button class="menu-item" data-menu-scroll="home"><span class="menu-index">01</span><span class="menu-label">Home</span></button></li><li><button class="menu-item" data-menu-scroll="projects"><span class="menu-index">02</span><span class="menu-label">Work</span></button></li><li><button class="menu-item" data-menu-scroll="experience"><span class="menu-index">03</span><span class="menu-label">Experience</span></button></li><li><button class="menu-item" data-menu-scroll="education"><span class="menu-index">04</span><span class="menu-label">Education</span></button></li><li><button class="menu-item" data-menu-scroll="about"><span class="menu-index">05</span><span class="menu-label">About</span></button></li><li><button class="menu-item" data-menu-contact><span class="menu-index">06</span><span class="menu-label">Contact</span></button></li></ul></nav>
+    <div class="shell menu-bottom"><span>Local time — <span data-clock-time></span></span><button class="menu-project" data-menu-contact>Send a message →</button></div>
   </div>
   <div class="overlay modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-panel" id="modal-panel">
-      <button class="modal-close" id="modal-close" aria-label="Close request form"><svg class="icon"><use href="#x-icon"></use></svg></button>
+      <button class="modal-close" id="modal-close" aria-label="Close contact form"><svg class="icon"><use href="#x-icon"></use></svg></button>
       <div id="form-state">
-        <div class="modal-heading"><div class="eyebrow">Start a project</div><h2 id="modal-title">Tell us what you're building.</h2></div>
+        <div class="modal-heading"><div class="eyebrow">Contact me</div><h2 id="modal-title">Send me a message.</h2></div>
         <form class="request-form" id="request-form">
-          <div class="field"><label for="request-name">Name</label><input id="request-name" name="name" autocomplete="name" placeholder="Your name" required></div>
-          <div class="field"><label for="request-email">Email</label><input id="request-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
-          <div class="field"><label for="request-project">Project</label><textarea id="request-project" name="project" rows="4" placeholder="A few words about your project, timeline, and budget." required></textarea></div>
+          <div class="field"><label for="request-name">Name</label><input id="request-name" name="name" autocomplete="name" placeholder="Your name" pattern=".*\S.*" required></div>
+          <div class="field"><label for="request-project">Message</label><textarea id="request-project" name="project" rows="4" placeholder="What would you like to talk about?" required></textarea></div>
           <div class="form-bottom"><span class="form-note">WhatsApp: 0596555707</span><button class="pill-button" type="submit"><span class="pill-inner dark has-arrow"><span id="submit-label">Send via WhatsApp</span><span class="pill-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></span></button></div>
         </form>
       </div>
@@ -395,7 +438,7 @@
     </div>
   </div>
   <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="logo-mark" viewBox="0 0 48 48"><path fill="currentColor" d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></symbol>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><text x="24" y="36" text-anchor="middle" font-size="32" font-weight="700" fill="currentColor">AJ</text></symbol>
     <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="star-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></symbol>
@@ -483,6 +526,7 @@
         document.body.classList.add('ready');
         loader.remove();
         startScroll();
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
       };
       if (reducedMotion) {
         finish();
@@ -546,15 +590,7 @@
       event.preventDefault();
       if (!event.currentTarget.reportValidity()) return;
       const formData = new FormData(event.currentTarget);
-      const message = [
-        'Hello Lumora, I would like to discuss a project.',
-        '',
-        `Name: ${formData.get('name')}`,
-        `Email: ${formData.get('email')}`,
-        '',
-        'Project details:',
-        formData.get('project')
-      ].join('\n');
+      const message = `Hi Amoah, I'm ${formData.get('name').trim()}.\n\n${formData.get('project').trim()}`;
       const whatsappUrl = `https://wa.me/233596555707?text=${encodeURIComponent(message)}`;
       document.getElementById('whatsapp-link').href = whatsappUrl;
       document.getElementById('form-state').hidden = true;
@@ -562,9 +598,9 @@
     });
 
     const slides = [
-      { caption: 'Conversion design', title: 'Crafted to convert.' },
-      { caption: 'Engineering', title: 'Built to scale.' },
-      { caption: 'Brand systems', title: 'Designed to last.' }
+      { caption: 'Mobile', title: 'I build Flutter apps.' },
+      { caption: 'Scripting', title: 'I build Python tools.' },
+      { caption: 'Web', title: 'I build web experiences.' }
     ];
     let slideIndex = 0;
     function changeSlide(step) {
@@ -627,65 +663,75 @@
     }), { threshold: 0 });
     document.querySelectorAll('.stat').forEach(stat => statObserver.observe(stat));
 
-    if (!reducedMotion) {
-      const container = document.getElementById('liquid-reveal'), canvas = document.getElementById('hero-canvas');
-      const ctx = canvas.getContext('2d');
-      const afterImage = new Image(); afterImage.crossOrigin = 'anonymous';
-      afterImage.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/before.jpg';
-      const cover = document.createElement('canvas'), coverCtx = cover.getContext('2d');
-      const brush = document.createElement('canvas'), brushCtx = brush.getContext('2d');
-      const brushRadius = 143, decay = .016, points = [];
-      let width = 0, height = 0, dpr = 1, radius = 143, idle = 121, last = null, drawing = false;
-      function resizeCanvas() {
-        const rect = container.getBoundingClientRect();
-        dpr = Math.min(devicePixelRatio || 1, 2); width = rect.width; height = rect.height;
-        canvas.width = Math.max(1, Math.round(width * dpr)); canvas.height = Math.max(1, Math.round(height * dpr));
-        cover.width = canvas.width; cover.height = canvas.height;
-        radius = brushRadius * dpr;
-        const diameter = Math.ceil(radius * 2); brush.width = diameter; brush.height = diameter;
-        drawCover();
-      }
-      function drawCover() {
-        if (!afterImage.complete || !afterImage.naturalWidth) return;
-        const scale = Math.max(canvas.width / afterImage.naturalWidth, canvas.height / afterImage.naturalHeight);
-        const dw = afterImage.naturalWidth * scale, dh = afterImage.naturalHeight * scale;
-        coverCtx.clearRect(0, 0, cover.width, cover.height);
-        coverCtx.drawImage(afterImage, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-      }
-      afterImage.addEventListener('load', drawCover);
-      new ResizeObserver(resizeCanvas).observe(container); resizeCanvas();
-      addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch') return;
-        const rect = container.getBoundingClientRect(), x = (event.clientX - rect.left) * dpr, y = (event.clientY - rect.top) * dpr;
-        if (x < -radius || y < -radius || x > canvas.width + radius || y > canvas.height + radius) { last = null; return; }
-        const next = { x, y };
-        if (last) {
-          const dx = x - last.x, dy = y - last.y, distance = Math.hypot(dx, dy), step = Math.max(radius * .3, 1), n = Math.min(Math.ceil(distance / step), 60);
-          for (let i = 1; i <= n; i++) points.push({ x: last.x + dx * i / n, y: last.y + dy * i / n });
-        } else points.push(next);
-        last = next; drawing = true;
+    document.getElementById("skill-filter").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      document.querySelectorAll("#skill-filter .chip").forEach((chip) => {
+        chip.setAttribute("aria-pressed", String(chip === button));
       });
-      function stamp(x, y) {
-        const diameter = brush.width, center = diameter / 2;
-        brushCtx.clearRect(0, 0, diameter, diameter); brushCtx.globalCompositeOperation = 'source-over';
-        const gradient = brushCtx.createRadialGradient(center, center, 0, center, center, radius);
-        gradient.addColorStop(0, 'rgba(255,255,255,1)'); gradient.addColorStop(.55, 'rgba(255,255,255,.82)'); gradient.addColorStop(1, 'rgba(255,255,255,0)');
-        brushCtx.fillStyle = gradient; brushCtx.fillRect(0, 0, diameter, diameter);
-        brushCtx.globalCompositeOperation = 'source-in';
-        brushCtx.drawImage(cover, x - center, y - center, diameter, diameter, 0, 0, diameter, diameter);
-        ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(brush, x - center, y - center);
+      const skill = button.dataset.skill;
+      document.querySelectorAll(".role").forEach((role) => {
+        const matches = !skill || role.dataset.skills.split(" ").includes(skill);
+        role.classList.toggle("dim", !matches);
+      });
+    });
+
+    document.getElementById("calculator").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const aText = document.getElementById("number-a").value.trim();
+      const bText = document.getElementById("number-b").value.trim();
+      const operation = document.getElementById("operation").value;
+      const a = Number(aText);
+      const b = Number(bText);
+      const output = document.getElementById("calculation-result");
+      if (!aText || !bText || !Number.isFinite(a) || !Number.isFinite(b)) {
+        output.textContent = "Enter two valid numbers";
+        return;
       }
-      function tick() {
-        if (points.length) idle = 0; else idle++;
-        if (idle > 120) { requestAnimationFrame(tick); return; }
-        const fade = drawing ? decay : Math.min(decay + idle * .004, .5);
-        ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, canvas.width, canvas.height);
-        if (points.length) { points.splice(0).forEach(point => stamp(point.x, point.y)); drawing = false; }
-        if (idle >= 120) ctx.clearRect(0, 0, canvas.width, canvas.height);
-        requestAnimationFrame(tick);
+      if (operation === "/" && b === 0) {
+        output.textContent = "Cannot divide by zero";
+        return;
       }
-      requestAnimationFrame(tick);
+      const result = operation === "+" ? a + b :
+        operation === "-" ? a - b :
+        operation === "*" ? a * b : a / b;
+      const symbol = operation === "+" ? "+" : operation === "-" ? "−" : operation === "*" ? "×" : "÷";
+      output.textContent = `${aText} ${symbol} ${bText} = ${Number(result.toPrecision(12))}`;
+    });
+
+    const terminalOutput = document.getElementById("terminal-output");
+    const terminalInput = document.getElementById("terminal-input");
+    const terminalAnswers = {
+      help: "Commands: about, skills, projects, education, clear",
+      about: "Amoah Joseph — aspiring software developer in Accra, Ghana.",
+      skills: "Python · Dart · Flutter · Android · Web development · Prompt engineering",
+      projects: "Anatomy 200 quiz · School grading system · iEnabler portal UX · Python calculator · Study planner · Expense tracker",
+      education: "BSc Information Technology, University of Ghana (expected 2027)"
+    };
+
+    function runCommand(text) {
+      const command = text.trim().toLowerCase();
+      if (!command) return;
+      if (command === "clear") {
+        terminalOutput.textContent = "";
+        return;
+      }
+      const answer = terminalAnswers[command] || 'Command not found. Try "help".';
+      terminalOutput.textContent += `\n$ ${command}\n${answer}`;
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
     }
+
+    document.getElementById("terminal-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      runCommand(terminalInput.value);
+      terminalInput.value = "";
+    });
+    document.getElementById("terminal-commands").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button) runCommand(button.textContent);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
