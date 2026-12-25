@@ -385,10 +385,10 @@
           <div class="field"><label for="request-name">Name</label><input id="request-name" name="name" autocomplete="name" placeholder="Your name" required></div>
           <div class="field"><label for="request-email">Email</label><input id="request-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
           <div class="field"><label for="request-project">Project</label><textarea id="request-project" name="project" rows="4" placeholder="A few words about your project, timeline, and budget." required></textarea></div>
-          <div class="form-bottom"><span class="form-note">We reply within one business day.</span><button class="pill-button" type="submit"><span class="pill-inner dark has-arrow"><span id="submit-label">Send request</span><span class="pill-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></span></button></div>
+          <div class="form-bottom"><span class="form-note">WhatsApp: 0596555707</span><button class="pill-button" type="submit"><span class="pill-inner dark has-arrow"><span id="submit-label">Send via WhatsApp</span><span class="pill-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></span></button></div>
         </form>
       </div>
-      <div class="success-state" id="success-state"><div class="success-mark"><svg class="icon"><use href="#logo-mark"></use></svg></div><h2>Request received</h2><p>Thanks for reaching out — we'll get back to you within one business day.</p><button class="pill-button" data-modal-close><span class="pill-inner dark padded">Close</span></button></div>
+      <div class="success-state" id="success-state"><div class="success-mark"><svg class="icon"><use href="#logo-mark"></use></svg></div><h2>Continue in WhatsApp</h2><p>Your message is ready. Continue to WhatsApp to send it to 0596555707.</p><a class="pill-button" id="whatsapp-link" href="https://wa.me/233596555707" target="_blank" rel="noopener noreferrer"><span class="pill-inner dark has-arrow">Open WhatsApp<span class="pill-arrow"><svg class="icon"><use href="#arrow-up-right"></use></svg></span></span></a><button class="pill-button" data-modal-close><span class="pill-inner outline padded">Close</span></button></div>
     </div>
   </div>
   <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -524,7 +524,7 @@
         document.getElementById('request-form').reset();
         document.getElementById('form-state').hidden = false;
         document.getElementById('success-state').classList.remove('visible');
-        document.getElementById('submit-label').textContent = 'Send request';
+        document.getElementById('submit-label').textContent = 'Send via WhatsApp';
       }, 300);
     }
     document.getElementById('menu-open').addEventListener('click', openMenu);
@@ -542,12 +542,20 @@
     document.getElementById('request-form').addEventListener('submit', event => {
       event.preventDefault();
       if (!event.currentTarget.reportValidity()) return;
-      const label = document.getElementById('submit-label');
-      label.textContent = 'Sending…';
-      window.setTimeout(() => {
-        document.getElementById('form-state').hidden = true;
-        document.getElementById('success-state').classList.add('visible');
-      }, 650);
+      const formData = new FormData(event.currentTarget);
+      const message = [
+        'Hello Lumora, I would like to discuss a project.',
+        '',
+        `Name: ${formData.get('name')}`,
+        `Email: ${formData.get('email')}`,
+        '',
+        'Project details:',
+        formData.get('project')
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/233596555707?text=${encodeURIComponent(message)}`;
+      document.getElementById('whatsapp-link').href = whatsappUrl;
+      document.getElementById('form-state').hidden = true;
+      document.getElementById('success-state').classList.add('visible');
     });
 
     const slides = [
