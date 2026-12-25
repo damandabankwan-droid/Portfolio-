@@ -1,0 +1,29 @@
+/* Shared movement for every page. Looping and decorative motion is off for people who ask for reduced motion. */
+.scroll-bar { position:fixed; inset:0 0 auto; height:3px; z-index:100; background:var(--green); transform:scaleX(0); transform-origin:left; pointer-events:none; }
+nav a[aria-current="true"] { color:var(--green) !important; text-decoration:underline !important; text-underline-offset:6px; }
+.typed { margin-top:14px !important; font-family:"DM Mono", monospace; color:var(--green) !important; min-height:1.65em; }
+.typed b::after { content:"▍"; margin-left:2px; }
+.marquee { overflow:hidden; border-top:1px solid var(--line); padding-block:18px; white-space:nowrap; color:var(--muted); font:14px "DM Mono", monospace; }
+.marquee div { display:inline-flex; }
+.marquee span { padding-right:36px; }
+.marquee span::after { content:"✦"; margin-left:36px; color:var(--green); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .status-card { animation:float 6s ease-in-out infinite; }
+  .status-card .dot { animation:pulse 2s ease-out infinite; }
+  .hero { position:relative; isolation:isolate; }
+  .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(closest-side, color-mix(in srgb, var(--green) 16%, transparent), transparent) no-repeat 0 0 / 70% 80%; animation:drift 12s ease-in-out infinite alternate; }
+  .typed b::after { animation:blink 1s steps(1) infinite; }
+  .marquee div { animation:marquee 28s linear infinite; }
+  .marquee:hover div { animation-play-state:paused; }
+  .button:active, button:active { transform:scale(.96); }
+  progress { animation:grow .6s ease-out; transform-origin:left; }
+}
+@keyframes float { 50% { transform:translateY(-12px); } }
+@keyframes pulse { from { box-shadow:0 0 0 0 rgba(85,184,139,.55); } to { box-shadow:0 0 0 14px rgba(85,184,139,0); } }
+@keyframes drift { to { background-position:100% 100%; } }
+@keyframes blink { 50% { opacity:0; } }
+@keyframes marquee { to { transform:translateX(-50%); } }
+@keyframes grow { from { transform:scaleX(0); } }
+@media print { * { opacity:1 !important; } .scroll-bar { display:none; } }
